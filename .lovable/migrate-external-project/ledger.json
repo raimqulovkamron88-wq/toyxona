@@ -1,0 +1,12 @@
+[
+ {"capability":"code","source":"React+Vite SPA (App.jsx)","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"assets","source":"src/images, src/zallaar, favicon.svg","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"schema","source":"Upstash Redis hash 'bookings'","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"records","source":"Upstash Redis / data/bookings.json","outcome":"migrate","status":"pending","next_action":"user exports existing bookings"},
+ {"capability":"auth identities","source":"none (no user accounts)","outcome":"n/a","status":"verified","next_action":"none"},
+ {"capability":"authorization","source":"ADMIN_KEY header for #admin","outcome":"preserve","status":"pending","next_action":"set ADMIN_KEY secret"},
+ {"capability":"public endpoints","source":"/api/bookings, /api/bron, /api/chat","outcome":"preserve","status":"done","next_action":"none"},
+ {"capability":"telegram notifications","source":"BOT_TOKEN, CHAT_ID","outcome":"preserve","status":"pending","next_action":"set BOT_TOKEN and CHAT_ID secrets"},
+ {"capability":"AI assistant","source":"Anthropic claude-haiku-5-5","outcome":"Lovable AI Gateway, same model","status":"done","next_action":"none"},
+ {"capability":"cutover","source":"Vercel deployment","outcome":"publish on Lovable","status":"pending","next_action":"user publishes and points domain"}
+]

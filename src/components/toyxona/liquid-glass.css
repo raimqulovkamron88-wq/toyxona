@@ -1,0 +1,145 @@
+/* ===== LIQUID GLASS — suvga o'xshash 3D shisha =====
+   App.css dan KEYIN yuklanadi. Chromium (Chrome/Edge/Android) da haqiqiy "sinish" effekti,
+   Safari/Firefox da chiroyli xiralashgan shisha. */
+
+:root{
+  --lg-a:rgba(255,255,255,.58);--lg-b:rgba(255,255,255,.18);
+  --lg-line:rgba(255,255,255,.78);--lg-rim:rgba(255,255,255,.95);
+  --lg-sh:rgba(86,48,16,.22);--lg-sh2:rgba(86,48,16,.12);
+  --lg-cyan:rgba(96,200,255,.30);--lg-amber:rgba(255,160,70,.32);
+  --lg-t1:rgba(232,178,112,.92);--lg-t2:rgba(150,92,46,.88);
+  --lg-aq1:rgba(120,225,235,.45);--lg-aq2:rgba(150,200,255,.35)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --lg-a:rgba(255,255,255,.17);--lg-b:rgba(255,255,255,.04);
+  --lg-line:rgba(255,255,255,.26);--lg-rim:rgba(255,255,255,.55);
+  --lg-sh:rgba(0,0,0,.5);--lg-sh2:rgba(0,0,0,.32);
+  --lg-t1:rgba(217,168,112,.9);--lg-t2:rgba(120,72,34,.9);
+  --lg-aq1:rgba(60,170,185,.30);--lg-aq2:rgba(80,120,200,.24)}}
+:root[data-theme="dark"]{
+  --lg-a:rgba(255,255,255,.17);--lg-b:rgba(255,255,255,.04);
+  --lg-line:rgba(255,255,255,.26);--lg-rim:rgba(255,255,255,.55);
+  --lg-sh:rgba(0,0,0,.5);--lg-sh2:rgba(0,0,0,.32);
+  --lg-t1:rgba(217,168,112,.9);--lg-t2:rgba(120,72,34,.9);
+  --lg-aq1:rgba(60,170,185,.30);--lg-aq2:rgba(80,120,200,.24)}
+
+/* Orqa fon: suv rangidagi yumshoq nurlar (shisha shularni sindiradi) */
+html::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;will-change:transform;
+  background:radial-gradient(34% 28% at 78% 18%,var(--lg-aq1),transparent 70%),
+             radial-gradient(38% 30% at 20% 62%,var(--lg-aq2),transparent 70%),
+             radial-gradient(30% 26% at 70% 88%,var(--lg-aq1),transparent 70%);
+  animation:lgwave 32s ease-in-out infinite alternate}
+@keyframes lgwave{0%{transform:translate3d(-3%,-2%,0) rotate(0) scale(1)}50%{transform:translate3d(4%,3%,0) rotate(5deg) scale(1.1)}100%{transform:translate3d(-2%,5%,0) rotate(-4deg) scale(1.03)}}
+
+/* ---------- Umumiy shisha (kichik boshqaruvlar: haqiqiy sinish bilan) ---------- */
+body .btn.ghost,body .chip,body .opt,body .x,body .lang,body .fab,body .ch button,body .d.s,body .lbb{
+  background:
+    radial-gradient(120% 90% at var(--mx,30%) var(--my,0%),rgba(255,255,255,.55),transparent 55%),
+    linear-gradient(145deg,var(--lg-a),var(--lg-b));
+  border:1px solid var(--lg-line);color:var(--text);
+  box-shadow:
+    inset 0 1.5px 1px var(--lg-rim),
+    inset 0 -3px 8px rgba(255,255,255,.14),
+    inset 3px 0 6px var(--lg-cyan),inset -3px 0 6px var(--lg-amber),
+    0 10px 26px var(--lg-sh),0 2px 6px var(--lg-sh2);
+  -webkit-backdrop-filter:blur(7px) saturate(1.9) brightness(1.06)!important;
+  backdrop-filter:blur(7px) saturate(1.9) brightness(1.06)!important;
+  transition:transform .55s cubic-bezier(.34,1.7,.5,1),box-shadow .35s,background .35s,border-color .35s,color .25s}
+@supports (backdrop-filter:url(#lg-water)){
+  body .btn.ghost,body .chip,body .opt,body .x,body .lang,body .fab,body .ch button,body .d.s{
+    -webkit-backdrop-filter:blur(2px) url(#lg-water) saturate(1.9) brightness(1.08)!important;
+    backdrop-filter:blur(2px) url(#lg-water) saturate(1.9) brightness(1.08)!important}}
+
+/* ---------- Asosiy tugma: rangli suyuq shisha ---------- */
+body .btn:not(.ghost){
+  background:
+    radial-gradient(110% 80% at var(--mx,30%) var(--my,0%),rgba(255,255,255,.6),transparent 52%),
+    linear-gradient(180deg,var(--lg-t1),var(--lg-t2));
+  color:#fff;text-shadow:0 1px 2px rgba(60,30,8,.45);
+  border:1px solid rgba(255,255,255,.55);border-radius:999px;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.85),
+    inset 0 -6px 10px rgba(80,40,10,.35),
+    inset 3px 0 8px var(--lg-cyan),inset -3px 0 8px var(--lg-amber),
+    0 14px 30px rgba(120,70,25,.38),0 3px 8px rgba(80,45,15,.25);
+  -webkit-backdrop-filter:blur(6px) saturate(1.8)!important;backdrop-filter:blur(6px) saturate(1.8)!important;
+  transition:transform .55s cubic-bezier(.34,1.7,.5,1),box-shadow .35s,filter .3s}
+body .btn.ghost{border-radius:999px}
+body .btn:not(.ghost):hover,body .btn:not(.ghost):active{background:
+    radial-gradient(110% 80% at var(--mx,30%) var(--my,0%),rgba(255,255,255,.7),transparent 52%),
+    linear-gradient(180deg,var(--lg-t1),var(--lg-t2));color:#fff;filter:brightness(1.07) saturate(1.1)}
+body .btn.ghost:hover,body .btn.ghost:active{color:var(--text);border-color:var(--lg-rim);background:
+    radial-gradient(120% 90% at var(--mx,30%) var(--my,0%),rgba(255,255,255,.7),transparent 55%),
+    linear-gradient(145deg,var(--lg-a),var(--lg-b))}
+
+/* Tanlangan chip / kun: rangli shisha */
+body .chip.sel,body .d.s{
+  background:radial-gradient(110% 80% at var(--mx,30%) var(--my,0%),rgba(255,255,255,.6),transparent 52%),linear-gradient(180deg,var(--lg-t1),var(--lg-t2));
+  color:#fff;border-color:rgba(255,255,255,.6);text-shadow:0 1px 2px rgba(60,30,8,.4)}
+body .opt.sel{border-color:var(--lg-rim);box-shadow:inset 0 1.5px 1px var(--lg-rim),inset 0 0 0 2px var(--lg-amber),0 10px 26px var(--lg-sh)}
+body .chip:disabled{opacity:.4}
+
+/* Suv tomchisi kabi: ustiga borganda ko'tariladi, bosganda "lop" etib siqiladi */
+body .btn:hover,body .chip:hover,body .opt:hover,body .x:hover,body .fab:hover{transform:translateY(-3px) scale(1.045)}
+body .btn:active,body .chip:active,body .opt:active,body .x:active,body .fab:active{
+  transform:scale(.93,.88);transition-duration:.12s;animation:none}
+body .chip.sel{animation:lgjelly .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lgjelly{0%{transform:scale(.9,1.1)}35%{transform:scale(1.12,.9)}65%{transform:scale(.96,1.05)}100%{transform:scale(1)}}
+
+/* ---------- Kartalar va panellar: yirik shisha ---------- */
+body nav{
+  background:linear-gradient(180deg,var(--lg-a),var(--lg-b));
+  border-bottom:1px solid var(--lg-line);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.35),0 8px 28px var(--lg-sh2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.9)!important;backdrop-filter:blur(18px) saturate(1.9)!important}
+body .card,body .ex>div,body .why>div,body .faq details,body .cc,body .cal,body .tot,body .admp,body .msg.bot,body input.i,body .map{
+  background:
+    radial-gradient(120% 70% at var(--mx,25%) var(--my,0%),rgba(255,255,255,.34),transparent 55%),
+    linear-gradient(150deg,var(--lg-a),var(--lg-b));
+  border:1px solid var(--lg-line);
+  box-shadow:
+    inset 0 1.5px 1px var(--lg-rim),
+    inset 0 -4px 12px rgba(255,255,255,.1),
+    inset 4px 0 10px var(--lg-cyan),inset -4px 0 10px var(--lg-amber),
+    0 18px 40px var(--lg-sh),0 3px 8px var(--lg-sh2);
+  -webkit-backdrop-filter:blur(12px) saturate(1.7)!important;backdrop-filter:blur(12px) saturate(1.7)!important}
+body .card,body .cc,body .why>div,body .faq details,body .ex>div{border-radius:26px}
+body .card:hover,body .why>div:hover,body .cc:hover,body .ex>div:hover{transform:translateY(-6px);transition:transform .5s cubic-bezier(.34,1.6,.5,1),box-shadow .35s}
+body input.i{border-radius:16px;box-shadow:inset 0 3px 8px var(--lg-sh2),inset 0 1px 1px var(--lg-rim)}
+body input.i:focus{outline:none;border-color:var(--lg-rim);box-shadow:inset 0 3px 8px var(--lg-sh2),0 0 0 3px var(--lg-amber)}
+
+/* Qorong'i bo'lim (xizmatlar) ichidagi kartalar — qora shisha */
+body .exsec .ex>div{
+  background:radial-gradient(120% 80% at var(--mx,20%) var(--my,0%),rgba(255,255,255,.2),transparent 55%),linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(26,16,10,.45);
+  border-color:rgba(255,255,255,.28);color:#f4ece1}
+
+/* Oyna (bron): o'qilishi uchun zichroq shisha */
+body .ov{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+body .sheet{
+  background:var(--bg);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--bg) 84%,transparent),color-mix(in srgb,var(--bg) 68%,transparent));
+  border:1px solid var(--lg-line);border-radius:28px;
+  box-shadow:inset 0 1.5px 1px var(--lg-rim),inset 4px 0 12px var(--lg-cyan),inset -4px 0 12px var(--lg-amber),0 30px 70px rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important}
+body .admp.chat{background:var(--bg);background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:26px}
+body .chm{background:transparent}
+body .msg.me{background:radial-gradient(110% 80% at 30% 0%,rgba(255,255,255,.5),transparent 55%),linear-gradient(180deg,var(--lg-t1),var(--lg-t2));border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.8),0 6px 14px var(--lg-sh2)}
+
+/* Menyu ostidagi sirpanuvchi "tomchi" */
+body .blob i{background:radial-gradient(120% 90% at 30% 10%,rgba(255,255,255,.8),transparent 55%),linear-gradient(145deg,var(--lg-a),var(--lg-b));
+  box-shadow:inset 0 1.5px 1px var(--lg-rim),inset 2px 0 6px var(--lg-cyan),inset -2px 0 6px var(--lg-amber),0 8px 18px var(--lg-sh2)}
+body .lang button.on{background:radial-gradient(110% 80% at 30% 0%,rgba(255,255,255,.6),transparent 55%),linear-gradient(180deg,var(--lg-t1),var(--lg-t2));color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
+body .fab{background:radial-gradient(110% 80% at 30% 0%,rgba(255,255,255,.7),transparent 55%),linear-gradient(180deg,rgba(60,200,110,.9),rgba(20,130,70,.9));color:#fff;border-color:rgba(255,255,255,.6)}
+
+/* Telefon va planshet: qadimiy qoidalar blur'ni o'chirgan edi — shisha ko'rinishi uchun yengil blur qaytariladi */
+@media(max-width:900px),(hover:none){
+  html::before{animation-duration:48s}
+  body .card,body .ex>div,body .why>div,body .faq details,body .cc,body .cal,body .tot,body .admp,body .msg.bot,body input.i,body .map{
+    -webkit-backdrop-filter:blur(8px) saturate(1.5)!important;backdrop-filter:blur(8px) saturate(1.5)!important}
+  body .btn:hover,body .chip:hover,body .opt:hover,body .card:hover,body .why>div:hover,body .cc:hover,body .ex>div:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){html::before{animation:none}body .chip.sel{animation:none}
+  body .btn,body .chip,body .opt,body .x,body .fab{transition:none}}
+/* Shisha qo'llab-quvvatlanmasa — oddiy shaffof ko'rinish */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body .card,body .ex>div,body .why>div,body .faq details,body .cc,body .cal,body .tot,body .admp,body .msg.bot,body nav,body .btn.ghost,body .chip,body .opt{background:var(--card)}}
